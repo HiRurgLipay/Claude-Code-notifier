@@ -20,6 +20,19 @@ Native macOS notifications for [Claude Code](https://claude.ai/code) with the Cl
 
 ## Installation
 
+### Homebrew (Recommended)
+
+```bash
+brew tap HiRurgLipay/claude-code-notifier
+brew install claude-code-notifier
+```
+
+Then run:
+
+```bash
+claude-code-notifier-install
+```
+
 ### Quick Install
 
 ```bash
@@ -43,6 +56,10 @@ After installation:
 To automatically receive notifications from Claude Code:
 
 ```bash
+# If installed via Homebrew:
+claude-code-notifier-hooks
+
+# If installed manually:
 ./setup-hooks.sh
 ```
 
@@ -95,7 +112,12 @@ This tool creates a copy of `terminal-notifier` with the Claude icon, so macOS d
 ## Uninstall
 
 ```bash
+# Remove the app
 rm -rf ~/.claude/ClaudeNotify.app
+
+# If installed via Homebrew:
+brew uninstall claude-code-notifier
+brew untap HiRurgLipay/claude-code-notifier
 ```
 
 ## License
