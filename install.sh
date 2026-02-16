@@ -2,7 +2,26 @@
 
 set -e
 
-echo "Installing Claude Code Notify..."
+VERSION="1.0.0"
+
+if [[ "$1" == "--help" || "$1" == "-h" ]]; then
+    echo "Claude Code Notifier v$VERSION"
+    echo "Native macOS notifications for Claude Code with Claude icon"
+    echo ""
+    echo "Usage: $0 [--help] [--no-interactive]"
+    echo ""
+    echo "Options:"
+    echo "  --help, -h         Show this help message"
+    echo "  --no-interactive   Skip interactive prompts"
+    exit 0
+fi
+
+NO_INTERACTIVE=false
+if [[ "$1" == "--no-interactive" ]]; then
+    NO_INTERACTIVE=true
+fi
+
+echo "Installing Claude Code Notify v$VERSION..."
 
 # Check dependencies
 if ! command -v terminal-notifier &> /dev/null; then
@@ -43,12 +62,14 @@ echo "2. Go to System Settings → Notifications → Claude Notify"
 echo "3. Enable notifications"
 echo ""
 
-read -p "Open System Settings now? [y/N] " -n 1 -r
-echo
-if [[ $REPLY =~ ^[Yy]$ ]]; then
-    open "$APP_DIR"
-    sleep 2
-    open "x-apple.systempreferences:com.apple.Notifications-Settings"
+if [[ "$NO_INTERACTIVE" == false ]]; then
+    read -p "Open System Settings now? [y/N] " -n 1 -r
+    echo
+    if [[ $REPLY =~ ^[Yy]$ ]]; then
+        open "$APP_DIR"
+        sleep 2
+        open "x-apple.systempreferences:com.apple.Notifications-Settings"
+    fi
 fi
 
 echo ""
@@ -56,4 +77,5 @@ echo "Done! Test with:"
 echo "  ~/.claude/ClaudeNotify.app/Contents/MacOS/terminal-notifier -title 'Test' -message 'Hello!'"
 echo ""
 echo "To configure Claude Code hooks, run:"
-echo "  claude-code-notify --setup-hooks"
+echo "  claude-code-notifier-hooks (if installed via brew)"
+echo "  or ./setup-hooks.sh (if cloned from git)"
